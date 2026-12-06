@@ -27,3 +27,5 @@
 ## 头像
 
 头像沿用个人主页的 `/images/site-avatar.png`，由主页仓库发布。博客首页和所有页面的顶栏共同读取 `hugo.toml` 中的同一配置。预览两站时，把主页的公开头像资源放在同源的 `/images/` 下。
+
+- 交叉熵文章的企鹅插图使用该文章目录下的 `penguin-probability.webp` 和 `penguin-loss-accuracy.webp`，通过 PaperMod 的 figure 短代码提供替代文字和图注。
