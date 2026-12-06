@@ -5,9 +5,9 @@
 
 <header class="page-header topics-header">
   {{- partial "breadcrumbs.html" . }}
-  <h1>{{ .Title }}</h1>
+  <h1 data-en="Article topics">{{ .Title }}</h1>
   {{- if .Description }}
-  <div class="post-description">{{ .Description | markdownify }}</div>
+  <div class="post-description" data-en="Browse notes by topic.">{{ .Description | markdownify }}</div>
   {{- end }}
 </header>
 
@@ -20,8 +20,8 @@
 {{- end }}
 
 {{- if gt (len $topics) 0 }}
-<section class="topic-grid" aria-label="文章专题">
-  {{- range $index, $topic := $topics }}
+<section class="topic-grid" aria-label="文章专题" data-en-label="Article topics">
+  {{- range $topic := $topics }}
   {{- $matchTerms := $topic.match | default (slice $topic.name) }}
   {{- $matches := slice }}
   {{- range $pages }}
@@ -34,13 +34,12 @@
     {{- end }}
   {{- end }}
   {{- $topicID := printf "topic-%s" ($topic.name | urlize) }}
-  <a class="topic-card" href="#{{ $topicID }}" style="--topic-accent: {{ $topic.accent | default "var(--accent)" }};">
-    <span class="topic-index">{{ printf "%02d" (add $index 1) }}</span>
+  <a class="topic-card" href="#{{ $topicID }}">
     <span class="topic-body">
-      <strong>{{ $topic.name }}</strong>
-      <span>{{ $topic.description }}</span>
+      <strong data-en="{{ $topic.nameEn }}">{{ $topic.name }}</strong>
+      <span data-en="{{ $topic.descriptionEn }}">{{ $topic.description }}</span>
     </span>
-    <span class="topic-count">{{ len $matches }} 篇</span>
+    <span class="topic-count" data-en="{{ len $matches }} {{ cond (eq (len $matches) 1) "post" "posts" }}">{{ len $matches }} 篇</span>
   </a>
   {{- end }}
 </section>
@@ -59,10 +58,10 @@
     {{- end }}
   {{- end }}
   {{- $topicID := printf "topic-%s" ($topic.name | urlize) }}
-  <section class="topic-section" id="{{ $topicID }}" style="--topic-accent: {{ $topic.accent | default "var(--accent)" }};">
+  <section class="topic-section" id="{{ $topicID }}">
     <div class="topic-section-head">
-      <h2>{{ $topic.name }}</h2>
-      <p>{{ $topic.description }}</p>
+      <h2 data-en="{{ $topic.nameEn }}">{{ $topic.name }}</h2>
+      <p data-en="{{ $topic.descriptionEn }}">{{ $topic.description }}</p>
     </div>
     {{- if gt (len $matches) 0 }}
     <div class="topic-post-list">
@@ -84,7 +83,7 @@
       {{- end }}
     </div>
     {{- else }}
-    <p class="topic-empty">这个专题还在等第一篇文章。</p>
+    <p class="topic-empty" data-en="No posts yet.">这个专题还在等第一篇文章。</p>
     {{- end }}
   </section>
   {{- end }}
@@ -92,10 +91,9 @@
 {{- end }}
 
 {{- if gt (len $pages) 0 }}
-<section class="all-posts-compact" aria-label="全部文章">
+<section class="all-posts-compact" aria-label="全部文章" data-en-label="All posts">
   <div class="topic-section-head">
-    <h2>全部文章</h2>
-    <p>按发布时间倒序排列，适合快速扫一遍最近更新。</p>
+    <h2 data-en="All posts">全部文章</h2>
   </div>
   <div class="topic-post-list">
     {{- range sort $pages "Date" "desc" }}

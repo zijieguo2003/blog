@@ -1,33 +1,11 @@
 ---
-title: "关于我"
+title: "关于这个博客"
+titleEn: "About this blog"
 layout: "page"
 url: "/about/"
-summary: "关于 ZijieGuo 的个人简介、实习经历与竞赛获奖"
+summary: "Zijie Guo 的技术笔记与个人主页"
 ---
 
-## 👋 Hi，我是 ZijieGuo
+我在这里记录学习和研究中值得重新推一遍、动手试一遍的问题。文章主要围绕大模型后训练和 Agent 工程，也偶尔写一些生活随笔。
 
-多模态 AI / 计算机视觉方向研究者，热衷于探索视觉-语言大模型与具身智能。
-
----
-
-## 💼 实习经历
-
-| 时间 | 公司 / 团队 | 岗位 |
-|------|------------|------|
-| 2026.04 — 至今 | TeleAI | 多模态算法实习生 |
-
----
-
-## 🏆 竞赛获奖
-
-| 赛事 | 奖项 | 时间 |
-|------|------|------|
-| ACM MM EgoLink Challenge | 🥉 第三名 | 2025 |
-
----
-
-## 📬 联系方式
-
-- GitHub：[zijieguo2003](https://github.com/zijieguo2003)
-- Email：zijieguo2003@gmail.com
+从[文章专题]({{< relref "/posts" >}})可以按方向开始读。我的研究、发表和经历集中更新在[个人主页](https://zijieguo2003.github.io/)。

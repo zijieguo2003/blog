@@ -1,0 +1,21 @@
+@font-face {
+    font-family: "Anthropic Serif Web Text";
+    src: local("Anthropic Serif Web Text Regular"), local("AnthropicSerifWebVariable-TextRegular"), local("Anthropic Serif Web Text");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Anthropic Mono";
+    src: local("Anthropic Mono"), local("Anthropic Mono Regular"), local("AnthropicMonoVariable"), local("AnthropicMono-Regular");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Typography and color roles shared with the academic homepage. */
+:root {
+    --site-font: "Anthropic Serif Web Text", Georgia, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", serif;
+    --site-mono: "Anthropic Mono", Consolas, "Liberation Mono", "Microsoft YaHei", monospace;
+    --site-muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
+    --site-rule: color-mix(in srgb, var(--ink) 24%, var(--paper));
+    --site-accent: color-mix(in srgb, var(--ink) 80%, var(--glow));
+}

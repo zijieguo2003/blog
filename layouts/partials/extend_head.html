@@ -50,3 +50,12 @@
     })();
 </script>
 
+<link rel="stylesheet" href="{{ "shared/appearance.css" | relURL }}">
+<script src="{{ "shared/appearance.js" | relURL }}"></script>
+{{- $appearance := resources.Get "js/blog-appearance.js" | minify | fingerprint }}
+<script src="{{ $appearance.RelPermalink }}" integrity="{{ $appearance.Data.Integrity }}"></script>
+{{- $titleEn := .Params.titleEn }}
+{{- if and (eq .Kind "taxonomy") (eq .Type "tags") }}{{- $titleEn = "Tags" }}{{- end }}
+{{- with $titleEn }}
+<meta name="blog-ui-title" content="{{ . }}">
+{{- end }}

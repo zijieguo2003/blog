@@ -1,0 +1,21 @@
+{{- $blog := "" | absURL }}
+<header class="header">
+  <nav class="header-nav" aria-label="站点导航" data-en-label="Site navigation">
+    <a class="site-signature" href="{{ $blog }}" accesskey="h">
+      <img src="{{ site.Params.profileMode.imageUrl }}" alt="" width="32" height="32">
+      <span>Zijie Guo</span>
+      <span class="site-signature-section" data-en="Blog">博客</span>
+    </a>
+    <ul id="menu" class="menu">
+      {{- range site.Menus.main }}
+      {{- $url := .URL | absLangURL }}
+      {{- $current := eq (strings.TrimSuffix "/" $url) (strings.TrimSuffix "/" $.Permalink) }}
+      <li><a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}{{ if eq .Identifier "search" }} accesskey="/"{{ end }}{{ with .Params.en }} data-en="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+    <div class="site-tools">
+      <button class="site-language" type="button" data-site-language hidden aria-label="Switch to English">English</button>
+      {{- partial "reader-settings.html" . }}
+    </div>
+  </nav>
+</header>

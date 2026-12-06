@@ -1,180 +1,29 @@
-# ZijieGuo 技术博客 — 项目状态文档
+# Zijie Guo 技术博客
 
-> 本文件记录项目的**当前状态与关键设计决策**，供 AI 代理（Codex、Claude 等）接手时快速上下文同步。
-> **每次对项目做出实质性修改后必须同步更新本文件。**
+这个仓库是 [技术博客](https://zijieguo2003.github.io/blog/) 的 Hugo 源码。Sites 工作区使用 `D:/Dev/Projects/Sites/zijieguo2003.github.io` 这份检出维护博客。学术主页的 Jekyll 源码位于同级的 `zijieguo2003-homepage`。实质修改后同步更新本文件。
 
----
+## 构建和发布
 
-## 技术栈
+- 使用 Hugo Extended 0.146.0 或更新版本。Windows 本机可用 `C:/Users/ZijieGuo/bin/hugo.exe`。
+- PaperMod 子模块在 `themes/PaperMod/`。自定义模板放在 `layouts/`，组件样式放在 `assets/css/extended/custom.css`。
+- GitHub Pages 以 `/blog/` 作为站点前缀。`master` 的推送通过 `.github/workflows/deploy.yml` 部署。预览和站内链接使用 Hugo 的相对 URL 辅助函数，文章地址不得改动。
+- 运行 `hugo --minify` 验证构建。生成目录和 `.hugo_build.lock` 不提交。
 
-| 组件 | 版本 / 说明 |
-|---|---|
-| 框架 | Hugo Extended ≥ 0.146.0（PaperMod 强制要求） |
-| 主题 | PaperMod（git submodule，路径 `themes/PaperMod/`） |
-| 部署 | GitHub Pages，workflow：`.github/workflows/deploy.yml` |
-| 线上 URL | https://zijieguo2003.github.io/blog |
+## 与个人主页共享外观
 
----
+- `static/shared/appearance.js` 是两站的配色、默认值、访问偏好与首屏渐变渲染主源，发布路径为 `/blog/shared/appearance.js`。默认冰川钴蓝，另有七款配色。两站在同一域名下沿用 `zijie-profile-*`，可在同一浏览器内保存并互相同步配色、界面语言、动效。同浏览器的独立标签页用 storage 事件更新。
+- `static/shared/appearance.css` 统一英文字体、中文字体、代码字体和颜色用途。Anthropic Serif Web Text 与 Anthropic Mono 只读取本机安装字体，中文优先微软雅黑，未安装时使用适合的系统回退。WebGL 不可用时由 CSS 渐变显示首页。
+- Hugo 和 Jekyll 各自维护适合内容的版面。博客顶栏和 About 通往个人主页，个人主页顶栏也有博客入口。主页资料在 Jekyll 维护。博客界面共享语言偏好，文章正文沿用原稿语言。
+- 共用资源由博客站提供。发布两站改动时先验证博客的资源 URL，再部署主页引用。主页集成位于 `_includes/head/custom.html`、`_includes/scripts.html`、`assets/js/profile-showcase.js` 和 `assets/js/profile-gate.js`。如果共用资源无法加载，个人主页使用内置配色和静态渐变。
+- 博客文章专属偏好（代码配色、阅读字体、代码字体、文章宽度）由 `assets/js/blog-appearance.js` 处理。旧存储键和可选方案继续可用。
 
-## 当前视觉主题（2026-04-26）
+## 文章
 
-### 调色盘：Claude 品牌三色
+- 内容在 `content/posts/`。含图文章建议建 `content/posts/<slug>/index.md`，图片与文章放在同一目录。
+- 专题配置在 `hugo.toml` 的 `[[params.postTopics]]`。主题名和说明同时填写中英文。列表模板用文章的 `tags`、`categories` 或 `keywords` 匹配专题。当前专题为 Harness工程、后训练、生活随笔。
+- 数学文章设置 `math: true`。KaTeX 支持行内 `$...$` / `\(...\)` 和块级 `$$...$$` / `\[...\]`。保持 Goldmark passthrough 设置。
+- 《从第一性原理推导交叉熵》位于 `content/posts/cross-entropy/index.md`，归到后训练专题，结尾链接现有的 OPD 推导。Piccolo 案例引用 arXiv v1，文中构造例子标注为演示。
 
-| Token | 色号 | 名称 | 用途 |
-|---|---|---|---|
-| `--theme` | `#F4F3EE` | Pampas | 全站背景（页面、导航、列表页） |
-| `--accent` | `#C15F3C` | Crail | 主强调色（链接、按钮、代码关键词） |
-| `--secondary` | `#B1ADA1` | Cloudy | 次要文字、代码注释 |
-| `--primary` | `#141413` | Dark | 主要文字 |
-| `--entry` | `#FDFCF9` | — | 文章卡片背景 |
-| `--border` | `#D8D5CC` | — | 分割线 |
+## 头像
 
-### 代码块：Anthropic Light 风格（已确认）
-
-| 变量 | 值 | 说明 |
-|---|---|---|
-| `--code-block-bg` | `#f4f1e8` | 浅暖奶油背景 |
-| `--code-fg` | `#141413` | 深色文字 |
-| `--code-keyword` | `#C15F3C` | Crail 关键词 |
-| `--code-string` | `#059669` | 字符串 |
-| `--code-number` | `#d97706` | 数字 |
-| `--code-function` | `#0369a1` | 函数名 |
-| `--code-type` | `#7c3aed` | 类型 |
-| `--code-comment` | `#B1ADA1` | Cloudy 注释 |
-
-### 字体
-
-| 用途 | 字体 |
-|---|---|
-| 标题 (h1–h6) | Poppins → Arial → PingFang SC |
-| 正文 | Lora → Georgia → PingFang SC |
-| 代码 / 元信息 | Menlo → Consolas → Monaco |
-
-### 图片资源
-
-| 文件 | 内容 |
-|---|---|
-| `static/images/avatar.jpg` | 吉伊（Chiikawa）角色图，首页头像 |
-| `static/favicon.jpg` | 吉伊（Chiikawa）角色图，站点图标 |
-
----
-
-## 定制文件清单
-
-所有定制**仅在以下文件中操作**，绝不修改 `themes/PaperMod/`：
-
-| 文件 | 作用 |
-|---|---|
-| `assets/css/extended/custom.css` | 全部样式覆盖（颜色、字体、布局） |
-| `layouts/partials/google_analytics.html` | GA stub（兼容旧版 Hugo） |
-| `content/search.md` | 搜索页（`layout: search`） |
-| `content/archives.md` | 归档页（`layout: archives`） |
-| `archetypes/default.md` | 新文章模板 |
-| `hugo.toml` | 站点主配置 |
-| `static/` | 头像、favicon、静态资源 |
-
----
-
-## 文章专题（`hugo.toml` 的 `[[params.postTopics]]`）
-
-文章按 frontmatter 的 `tags / categories / keywords` 与每个 topic 的 `match` 列表做交集自动分组（实现在 `layouts/posts/list.html`）。当前 topic：
-
-| Topic | match 包含 | 典型代表 |
-|---|---|---|
-| **Harness工程** | `Claude Code`, `Agent`, `源码阅读`, `Debug` | cc-debug |
-| **后训练** | `后训练`, `强化学习`, `蒸馏`, `OPD`, `RLHF`, `对齐`, `数学推导`, `信息论` | on-policy-distillation, opd-derivation |
-| **生活随笔** | `生活`, `随笔` | hello-world |
-
-⚠️ match 列表不要放过于泛化的标签（比如 `LLM`），否则会污染其他 topic 的分类。新增 topic 时按"具体子领域标签"列举，而不是父类标签。
-
----
-
-## 数学公式渲染（2026-05-25）
-
-KaTeX 通过 `layouts/partials/extend_head.html` 按需加载（CDN 0.16.11），仅当文章 frontmatter 含 `math: true` 或 `[params] math = true` 时启用。
-
-**前置条件：** `hugo.toml` 的 `[markup.goldmark.extensions.passthrough]` 已启用，块级 `$$...$$` / `\[...\]` 与行内 `$...$` / `\(...\)` 都不会被 Markdown 解析破坏，直接传给 KaTeX 渲染（需要 Hugo ≥ 0.122）。
-
-在文章中启用方式：
-
-```yaml
----
-title: "带公式的文章"
-math: true
----
-```
-
-不需要数学的文章不会触发 KaTeX 资源加载，无性能损耗。
-
----
-
-## 已知坑 & 覆盖说明
-
-### 1. PaperMod 硬编码代码文字颜色
-`themes/PaperMod/assets/css/common/md-content.css:158` 中有：
-```css
-.md-content pre code { color: rgb(213, 213, 214); }
-```
-这是为深色代码块设计的浅灰色，换成浅色代码背景后文字不可见。
-**解决**：在 `custom.css` 中加：
-```css
-.md-content pre code { color: var(--code-fg) !important; }
-```
-
-### 2. 列表页背景与导航栏色差
-PaperMod 对列表页（首页、归档等）设置 `background: var(--code-bg)`，与导航栏颜色不同导致头部"显白"。
-**解决**：在 `custom.css` 中覆盖：
-```css
-.list { background: var(--theme); }
-```
-
-### 3. profileMode 头像路径
-`hugo.toml` 中 `imageUrl = "images/avatar.jpg"`（相对路径，无前导 `/`）。
-PaperMod 模板会用 `absURL` 拼接，在 GitHub Pages 子路径 `/blog` 下生成正确的完整 URL。
-若加 `/` 前缀则图片路径错误。
-
-### 4. Hugo 版本要求
-PaperMod `theme.toml` 声明 `min_version = "0.146.0"`，低于此版本构建直接报错。
-本地 Hugo 路径：`C:\Users\ZijieGuo\bin\hugo.exe`（手动安装 0.146.0 extended）。
-
-### 5. 导航栏样式
-`.header` 使用 `position: sticky; top: 0; z-index: 100` 实现吸顶。
-背景色用 `var(--theme)`（Pampas），与页面一致，用 `border-bottom: 1px solid var(--border)` 作分隔线。
-
----
-
-## 功能页面
-
-| 页面 | URL | 说明 |
-|---|---|---|
-| 首页 | `/blog/` | profileMode（吉伊头像 + 标题 + 按钮） |
-| 文章列表 | `/blog/posts/` | 文章卡片 |
-| 归档 | `/blog/archives/` | 按年份归档 |
-| 标签 | `/blog/tags/` | 标签云 |
-| 搜索 | `/blog/search/` | Fuse.js 全文搜索 |
-
----
-
-## 代码主题 Preset（可切换）
-
-`custom.css` 中定义了四套可通过 `html[data-code-theme]` 切换的代码配色：
-
-| Preset | 风格 |
-|---|---|
-| `ink` | 深色，暖棕基调 |
-| `github` | 浅色，GitHub 官方风格 |
-| `anthropic` | 浅色，Claude 品牌配色（与当前默认接近） |
-| `one-dark` | 深色，Atom One Dark |
-
----
-
-## 部署流程
-
-```
-git push master
-  → GitHub Actions (.github/workflows/deploy.yml)
-  → peaceiris/actions-hugo@v3 (hugo-version: latest)
-  → hugo --minify
-  → actions/deploy-pages@v4
-  → https://zijieguo2003.github.io/blog
-```
+头像沿用个人主页的 `/images/site-avatar.png`，由主页仓库发布。博客首页和所有页面的顶栏共同读取 `hugo.toml` 中的同一配置。预览两站时，把主页的公开头像资源放在同源的 `/images/` 下。
