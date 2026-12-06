@@ -1,0 +1,64 @@
+nav_posts:
+  other: "文章"
+nav_archives:
+  other: "归档"
+nav_tags:
+  other: "标签"
+nav_search:
+  other: "搜索"
+nav_about:
+  other: "关于"
+nav_homepage:
+  other: "个人主页"
+nav_label:
+  other: "站点导航"
+nav_signature:
+  other: "博客"
+nav_language:
+  other: "切换到英文"
+home_heading:
+  other: "Zijie Guo 的技术博客"
+home_read:
+  other: "阅读文章"
+home_personal:
+  other: "个人主页"
+home_email:
+  other: "邮件"
+home_recent:
+  other: "最近更新"
+topics_all:
+  other: "全部文章"
+topics_empty:
+  other: "这个专题还在等第一篇文章。"
+settings_title:
+  other: "外观与阅读设置"
+settings_palette:
+  other: "站点配色"
+settings_pause:
+  other: "暂停流动"
+settings_play:
+  other: "播放流动"
+settings_code_colors:
+  other: "代码配色"
+settings_site:
+  other: "跟随站点"
+settings_reading_font:
+  other: "阅读字体"
+settings_chinese_serif:
+  other: "中文衬线"
+settings_kaiti:
+  other: "楷体"
+settings_monospace:
+  other: "等宽"
+settings_code_font:
+  other: "代码字体"
+settings_system_mono:
+  other: "系统等宽"
+settings_width:
+  other: "文章宽度"
+tags:
+  other: "标签"
+categories:
+  other: "分类"
+topics_count:
+  other: "{{ .Count }} 篇"

@@ -2,12 +2,13 @@
 
 {{- $pages := .RegularPages }}
 {{- $topics := site.Params.postTopics | default (slice) }}
+{{- $zh := eq site.Language.Lang "zh" }}
 
 <header class="page-header topics-header">
   {{- partial "breadcrumbs.html" . }}
-  <h1 data-en="Article topics">{{ .Title }}</h1>
+  <h1>{{ .Title }}</h1>
   {{- if .Description }}
-  <div class="post-description" data-en="Browse notes by topic.">{{ .Description | markdownify }}</div>
+  <div class="post-description">{{ .Description | markdownify }}</div>
   {{- end }}
 </header>
 
@@ -20,7 +21,7 @@
 {{- end }}
 
 {{- if gt (len $topics) 0 }}
-<section class="topic-grid" aria-label="文章专题" data-en-label="Article topics">
+<section class="topic-grid" aria-label="{{ .Title }}">
   {{- range $topic := $topics }}
   {{- $matchTerms := $topic.match | default (slice $topic.name) }}
   {{- $matches := slice }}
@@ -33,13 +34,13 @@
       {{- $matches = $matches | append . }}
     {{- end }}
   {{- end }}
-  {{- $topicID := printf "topic-%s" ($topic.name | urlize) }}
+  {{- $topicID := printf "topic-%s" (cond $zh ($topic.name | urlize) $topic.id) }}
   <a class="topic-card" href="#{{ $topicID }}">
     <span class="topic-body">
-      <strong data-en="{{ $topic.nameEn }}">{{ $topic.name }}</strong>
-      <span data-en="{{ $topic.descriptionEn }}">{{ $topic.description }}</span>
+      <strong>{{ cond $zh $topic.name $topic.nameEn }}</strong>
+      <span>{{ cond $zh $topic.description $topic.descriptionEn }}</span>
     </span>
-    <span class="topic-count" data-en="{{ len $matches }} {{ cond (eq (len $matches) 1) "post" "posts" }}">{{ len $matches }} 篇</span>
+    <span class="topic-count">{{ i18n "topics_count" (dict "Count" (len $matches)) }}</span>
   </a>
   {{- end }}
 </section>
@@ -57,11 +58,11 @@
       {{- $matches = $matches | append . }}
     {{- end }}
   {{- end }}
-  {{- $topicID := printf "topic-%s" ($topic.name | urlize) }}
+  {{- $topicID := printf "topic-%s" (cond $zh ($topic.name | urlize) $topic.id) }}
   <section class="topic-section" id="{{ $topicID }}">
     <div class="topic-section-head">
-      <h2 data-en="{{ $topic.nameEn }}">{{ $topic.name }}</h2>
-      <p data-en="{{ $topic.descriptionEn }}">{{ $topic.description }}</p>
+      <h2>{{ cond $zh $topic.name $topic.nameEn }}</h2>
+      <p>{{ cond $zh $topic.description $topic.descriptionEn }}</p>
     </div>
     {{- if gt (len $matches) 0 }}
     <div class="topic-post-list">
@@ -76,14 +77,14 @@
           {{- end }}
           <span class="topic-post-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-            {{- if .ReadingTime }} · {{ .ReadingTime }} min{{ end }}
+            {{- if .ReadingTime }} · {{ i18n "read_time" .ReadingTime }}{{ end }}
           </span>
         </a>
       </article>
       {{- end }}
     </div>
     {{- else }}
-    <p class="topic-empty" data-en="No posts yet.">这个专题还在等第一篇文章。</p>
+    <p class="topic-empty">{{ i18n "topics_empty" }}</p>
     {{- end }}
   </section>
   {{- end }}
@@ -91,9 +92,9 @@
 {{- end }}
 
 {{- if gt (len $pages) 0 }}
-<section class="all-posts-compact" aria-label="全部文章" data-en-label="All posts">
+<section class="all-posts-compact" aria-label="{{ i18n "topics_all" }}">
   <div class="topic-section-head">
-    <h2 data-en="All posts">全部文章</h2>
+    <h2>{{ i18n "topics_all" }}</h2>
   </div>
   <div class="topic-post-list">
     {{- range sort $pages "Date" "desc" }}

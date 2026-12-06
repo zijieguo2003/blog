@@ -90,7 +90,7 @@ pre, code, kbd { font-family: var(--code-font); }
 
 .site-tools { display: flex; align-items: center; gap: 8px; }
 .site-tools button { cursor: pointer; }
-.site-language, .pref-toggle, .site-motion {
+.site-tools .site-language, .pref-toggle, .site-motion {
     display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
     border: 1px solid var(--border); padding: 3px 10px;
     background: var(--paper); color: var(--ink); border-radius: 4px; font-size: 13px; white-space: nowrap;

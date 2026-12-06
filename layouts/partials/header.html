@@ -1,20 +1,35 @@
-{{- $blog := "" | absURL }}
 <header class="header">
-  <nav class="header-nav" aria-label="站点导航" data-en-label="Site navigation">
-    <a class="site-signature" href="{{ $blog }}" accesskey="h">
+  <nav class="header-nav" aria-label="{{ i18n "nav_label" }}">
+    <a class="site-signature" href="{{ site.Home.RelPermalink }}" accesskey="h">
       <img src="{{ site.Params.profileMode.imageUrl }}" alt="" width="32" height="32">
       <span>Zijie Guo</span>
-      <span class="site-signature-section" data-en="Blog">博客</span>
+      <span class="site-signature-section">{{ i18n "nav_signature" }}</span>
     </a>
     <ul id="menu" class="menu">
       {{- range site.Menus.main }}
       {{- $url := .URL | absLangURL }}
       {{- $current := eq (strings.TrimSuffix "/" $url) (strings.TrimSuffix "/" $.Permalink) }}
-      <li><a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}{{ if eq .Identifier "search" }} accesskey="/"{{ end }}{{ with .Params.en }} data-en="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+      <li><a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}{{ if eq .Identifier "search" }} accesskey="/"{{ end }}>{{ i18n (printf "nav_%s" .Identifier) }}</a></li>
       {{- end }}
     </ul>
     <div class="site-tools">
-      <button class="site-language" type="button" data-site-language hidden aria-label="Switch to English">English</button>
+      {{- $other := cond (eq .Lang "en") "zh" "en" }}
+      {{- $alternateHome := index (where site.Home.Translations "Lang" $other) 0 }}
+      {{- $alternate := $alternateHome }}
+      {{- range where .Translations "Lang" $other }}{{ $alternate = . }}{{ end }}
+      {{- if and (eq $alternate $alternateHome) (eq .Kind "term") }}
+        {{- $alternate = $alternateHome.Site.GetPage (printf "/%s" .Type) }}
+        {{- range index site.Data.blogTerms .Type }}
+          {{- if eq (lower (index . $.Lang)) (lower $.Data.Term) }}
+            {{- $slug := replace (lower (index . $other)) " " "-" }}
+            {{- with $alternateHome.Site.GetPage (printf "/%s/%s" $.Type $slug) }}
+              {{- $alternate = . }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- $alternate = $alternate | default $alternateHome }}
+      <a class="site-language" data-site-language{{ if and .IsHome (eq .Lang "en") }} data-default-home{{ end }} href="{{ $alternate.RelPermalink }}" hreflang="{{ $other }}" aria-label="{{ i18n "nav_language" }}"><span lang="{{ $other }}">{{ $alternateHome.Language.LanguageName }}</span></a>
       {{- partial "reader-settings.html" . }}
     </div>
   </nav>

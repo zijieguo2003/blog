@@ -1,6 +1,5 @@
 ---
-title: "文章专题"
-description: "先按专题找到方向，再进入具体文章。"
+title: "Article topics"
+description: "Browse notes by topic."
 showRssButtonInSectionTermList: true
 ---
-

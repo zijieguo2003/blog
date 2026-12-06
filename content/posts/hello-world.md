@@ -1,15 +1,12 @@
 ---
-title: "第一篇文章"
+title: "My First Post"
 date: 2026-04-16T10:00:00+08:00
 lastmod: 2026-04-16T10:00:00+08:00
-description: "博客的第一篇文章，介绍这里会分享什么内容。"
-keywords: ["技术", "博客", "Hugo"]
-
-tags: ["随笔"]
-categories: ["生活"]
-
+description: "A brief introduction to what I plan to share on this blog."
+keywords: ["Technology", "Blog", "Hugo"]
+tags: ["Personal Notes"]
+categories: ["Life"]
 draft: false
-
 showToc: true
 TocOpen: false
 ShowReadingTime: true
@@ -17,13 +14,13 @@ ShowCodeCopyButtons: true
 ShowShareButtons: true
 ---
 
-## 你好
+## Hello
 
-欢迎来到我的技术博客。
+Welcome to my technical blog.
 
-这里会记录我的学习笔记和技术教程。
+I'll use this space for study notes and technical tutorials.
 
-## 代码示例
+## A code example
 
 ```python
 print("Hello, World!")

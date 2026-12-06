@@ -1,11 +1,9 @@
 ---
-title: "关于这个博客"
-titleEn: "About this blog"
+title: "About this blog"
 layout: "page"
-url: "/about/"
-summary: "Zijie Guo 的技术笔记与个人主页"
+summary: "Zijie Guo’s technical notes and personal homepage"
 ---
 
-我在这里记录学习和研究中值得重新推一遍、动手试一遍的问题。文章主要围绕大模型后训练和 Agent 工程，也偶尔写一些生活随笔。
+This is where I revisit questions from my studies and research that are worth deriving or trying out firsthand. I mostly write about LLM post-training and agent engineering, with the occasional personal note.
 
-从[文章专题]({{< relref "/posts" >}})可以按方向开始读。我的研究、发表和经历集中更新在[个人主页](https://zijieguo2003.github.io/)。
+Browse by subject on the [topics page]({{< relref "/posts" >}}). My [personal homepage](https://zijieguo2003.github.io/) has my research, publications, and experience.

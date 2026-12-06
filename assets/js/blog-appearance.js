@@ -39,43 +39,8 @@
     const palette = root.querySelector("[data-palette-control]");
     const motion = root.querySelector("[data-motion-control]");
     const language = document.querySelector("[data-site-language]");
-    const titleEnglish = document.querySelector('meta[name="blog-ui-title"]')?.content;
-    if (titleEnglish) {
-      const heading = document.querySelector(".page-header h1, .post-title");
-      // Archive and search headings contain icons that must stay in place.
-      const titleText = heading && [...heading.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-      if (titleText) {
-        const label = document.createElement("span");
-        label.textContent = titleText.textContent;
-        label.dataset.en = titleEnglish;
-        titleText.replaceWith(label);
-      }
-    }
-    const search = document.querySelector("#searchInput");
-    if (search) {
-      search.dataset.enPlaceholder = "Search articles…";
-      search.dataset.enLabel = "Search articles";
-      search.setAttribute("aria-label", "搜索文章");
-    }
-    for (const [selector, translations] of [
-      [".breadcrumbs a", { "主页": "Blog", "文章专题": "Article topics" }],
-      [".footer a", { "ZijieGuo 的技术博客": "Zijie Guo’s blog" }],
-      [".toc summary span", { "目录": "Contents" }],
-      [".paginav .title", { "上一页": "Previous", "下一页": "Next" }]
-    ]) {
-      for (const element of document.querySelectorAll(selector)) {
-        const english = translations[element.textContent.trim()];
-        if (english) element.dataset.en = english;
-      }
-    }
-    const translated = [...document.querySelectorAll("[data-en], [data-en-label], [data-en-placeholder]")];
-    const chrome = [...document.querySelectorAll(".header, .profile, .topics-header, .topic-grid, .topic-section-head, .footer, #searchbox, .page-header")];
-
-    if (titleEnglish) {
-      const postTitle = document.querySelector(".post-title");
-      if (postTitle) chrome.push(postTitle);
-    }
-    for (const entry of document.querySelectorAll(".topic-post")) entry.lang = "zh-CN";
+    const zh = html.lang.startsWith("zh");
+    let switchingByLink = false;
 
     const canvas = document.querySelector(".blog-color-field");
     const colorField = canvas && appearance?.createColorField(canvas);
@@ -87,46 +52,33 @@
       toggle.setAttribute("aria-expanded", String(open));
     }
 
-    function setLanguage() {
-      if (!appearance) return;
-      const zh = appearance.language() === "zh";
-      for (const el of chrome) el.lang = zh ? "zh-CN" : "en";
-      for (const el of translated) {
-        if (el.dataset.en !== undefined) {
-          if (el.dataset.zh === undefined) el.dataset.zh = el.textContent;
-          el.textContent = zh ? el.dataset.zh : el.dataset.en;
-        }
-        for (const [attribute, suffix] of [["aria-label", "Label"], ["placeholder", "Placeholder"]]) {
-          const english = el.dataset["en" + suffix];
-          if (english === undefined) continue;
-          const fallback = "zh" + suffix;
-          if (el.dataset[fallback] === undefined) el.dataset[fallback] = el.getAttribute(attribute) || "";
-          el.setAttribute(attribute, zh ? el.dataset[fallback] : english);
-        }
-      }
-      language.textContent = zh ? "English" : "中文";
-      language.setAttribute("aria-label", zh ? "Switch to English" : "切换到中文");
-      palette.replaceChildren(...appearance.palettes.map(entry => new Option(entry[zh ? 1 : 2], entry[0])));
-      palette.value = appearance.currentPalette()[0];
-      setMotion();
-    }
-
     function setMotion() {
       const playing = appearance.playing();
-      const zh = appearance.language() === "zh";
       html.dataset.siteMotion = playing ? "play" : "pause";
       if (colorField) colorField.sync();
-      motion.textContent = playing ? (zh ? "暂停流动" : "Pause motion") : (zh ? "播放流动" : "Play motion");
+      motion.textContent = playing ? motion.dataset.pause : motion.dataset.play;
     }
 
     if (appearance) {
-      setLanguage();
-      language.hidden = false;
-      language.addEventListener("click", () => appearance.set("language", appearance.language() === "zh" ? "en" : "zh"));
+      palette.replaceChildren(...appearance.palettes.map(entry => new Option(entry[zh ? 1 : 2], entry[0])));
+      palette.value = appearance.currentPalette()[0];
+      setMotion();
+
+      // A shared explicit article URL keeps its language. The entry page remembers the user's selection.
+      if (language.hasAttribute("data-default-home") && appearance.language() === language.hreflang) {
+        window.location.replace(language.href);
+        return;
+      }
+      language.addEventListener("click", () => {
+        switchingByLink = true;
+        appearance.set("language", language.hreflang);
+      });
       palette.addEventListener("change", () => appearance.set("palette", palette.value));
       motion.addEventListener("click", () => appearance.set("motion", appearance.playing() ? "pause" : "play"));
       window.addEventListener("zijie:appearance", event => {
-        if (event.detail === "language") setLanguage();
+        if (event.detail === "language" && !switchingByLink && appearance.language() === language.hreflang) {
+          window.location.replace(language.href);
+        }
         if (event.detail === "motion") setMotion();
         if (event.detail === "palette") {
           appearance.applyPalette();

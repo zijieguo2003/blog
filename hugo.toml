@@ -1,19 +1,38 @@
 baseURL = "https://zijieguo2003.github.io/blog"
-languageCode = "zh-CN"
-defaultContentLanguage = "zh"
-title = "ZijieGuo 的技术博客"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+title = "Zijie Guo’s Blog"
 theme = "PaperMod"
 enableRobotsTXT = true
 enableEmoji = true
 enableGitInfo = true
+
+[languages.en]
+  languageCode = "en"
+  languageName = "English"
+  title = "Zijie Guo’s Blog"
+  weight = 1
+
+  [languages.en.params]
+    description = "Technical notes and worked derivations"
+    keywords = ["Technical Blog", "Zijie Guo", "Machine Learning"]
+
+[languages.zh]
+  languageCode = "zh-CN"
+  languageName = "中文"
+  title = "Zijie Guo 的技术博客"
+  hasCJKLanguage = true
+  weight = 2
+
+  [languages.zh.params]
+    description = "技术教程与学习笔记"
+    keywords = ["技术博客", "Zijie Guo", "机器学习"]
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
 [params]
   author = "ZijieGuo"
-  description = "技术教程与学习笔记"
-  keywords = ["Hugo", "PaperMod", "技术博客", "ZijieGuo"]
   mainSections = ["posts"]
   DateFormat = "2006-01-02"
   defaultTheme = "light"
@@ -28,20 +47,10 @@ enableGitInfo = true
 
 [params.profileMode]
   enabled = true
-  title = "Zijie Guo 的技术博客"
-  subtitle = "技术教程与学习笔记"
   imageUrl = "/images/site-avatar.png"
   imageTitle = "ZijieGuo"
   imageWidth = 120
   imageHeight = 120
-
-  [[params.profileMode.buttons]]
-    name = "文章"
-    url = "posts"
-
-  [[params.profileMode.buttons]]
-    name = "标签"
-    url = "tags"
 
 [params.assets]
   favicon = "https://zijieguo2003.github.io/images/favicon.ico"
@@ -54,31 +63,33 @@ enableGitInfo = true
 
 [params.editPost]
   URL = "https://github.com/zijieguo2003/blog/edit/master/content"
-  Text = "在线编辑"
   appendFilePath = true
   vscodeURL = "https://github.dev/zijieguo2003/blog/blob/master/content"
   vscodeText = "Web IDE"
 
 [[params.postTopics]]
+  id = "harness"
   name = "Harness工程"
   nameEn = "Harness engineering"
   descriptionEn = "Notes on agents, tool calls, debugging and engineering practice."
   description = "围绕 Agent、工具调用、调试记录和工程化实践的系统笔记。"
-  match = ["Harness工程", "Claude Code", "Agent", "源码阅读", "Debug"]
+  match = ["Harness工程", "Claude Code", "Agent", "源码阅读", "Debug", "Source Reading"]
 
 [[params.postTopics]]
+  id = "post-training"
   name = "后训练"
   nameEn = "Post-training"
   descriptionEn = "Notes on SFT, RL, distillation, and their mathematical and engineering foundations."
   description = "围绕 SFT、RL、蒸馏、On-Policy Distillation 等大模型后训练方法的笔记，含理论推导与工程实现。"
-  match = ["后训练", "强化学习", "蒸馏", "OPD", "RLHF", "对齐", "数学推导", "信息论"]
+  match = ["后训练", "强化学习", "蒸馏", "OPD", "RLHF", "对齐", "数学推导", "信息论", "Post-training", "Reinforcement Learning", "Distillation", "Information Theory", "Mathematical Derivation"]
 
 [[params.postTopics]]
+  id = "personal"
   name = "生活随笔"
   nameEn = "Personal notes"
   descriptionEn = "Observations, reflections and life outside the technical notes."
   description = "零散观察、阶段复盘，以及不完全技术向的记录。"
-  match = ["生活随笔", "生活", "随笔"]
+  match = ["生活随笔", "生活", "随笔", "Life", "Personal Notes"]
 
 [params.fuseOpts]
   isCaseSensitive = false
@@ -104,51 +115,33 @@ enableGitInfo = true
 [menu]
   [[menu.main]]
     identifier = "posts"
-    name = "文章"
     url = "/posts/"
     weight = 10
-    [menu.main.params]
-      en = "Posts"
 
   [[menu.main]]
     identifier = "archives"
-    name = "归档"
     url = "/archives/"
     weight = 15
-    [menu.main.params]
-      en = "Archive"
 
   [[menu.main]]
     identifier = "tags"
-    name = "标签"
     url = "/tags/"
     weight = 20
-    [menu.main.params]
-      en = "Tags"
 
   [[menu.main]]
     identifier = "search"
-    name = "搜索"
     url = "/search/"
     weight = 25
-    [menu.main.params]
-      en = "Search"
 
   [[menu.main]]
     identifier = "about"
-    name = "关于"
     url = "/about/"
     weight = 30
-    [menu.main.params]
-      en = "About"
 
   [[menu.main]]
     identifier = "homepage"
-    name = "个人主页"
     url = "https://zijieguo2003.github.io/"
     weight = 40
-    [menu.main.params]
-      en = "Homepage"
 
 [markup]
   [markup.goldmark]

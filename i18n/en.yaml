@@ -1,0 +1,65 @@
+nav_posts:
+  other: "Posts"
+nav_archives:
+  other: "Archive"
+nav_tags:
+  other: "Tags"
+nav_search:
+  other: "Search"
+nav_about:
+  other: "About"
+nav_homepage:
+  other: "Homepage"
+nav_label:
+  other: "Site navigation"
+nav_signature:
+  other: "Blog"
+nav_language:
+  other: "Switch to Chinese"
+home_heading:
+  other: "Zijie Guo’s blog"
+home_read:
+  other: "Read the articles"
+home_personal:
+  other: "Personal homepage"
+home_email:
+  other: "Email"
+home_recent:
+  other: "Recent posts"
+topics_all:
+  other: "All posts"
+topics_empty:
+  other: "No posts yet."
+settings_title:
+  other: "Appearance and reading settings"
+settings_palette:
+  other: "Palette"
+settings_pause:
+  other: "Pause motion"
+settings_play:
+  other: "Play motion"
+settings_code_colors:
+  other: "Code colors"
+settings_site:
+  other: "Follow site"
+settings_reading_font:
+  other: "Reading font"
+settings_chinese_serif:
+  other: "Chinese serif"
+settings_kaiti:
+  other: "Kaiti"
+settings_monospace:
+  other: "Monospace"
+settings_code_font:
+  other: "Code font"
+settings_system_mono:
+  other: "System monospace"
+settings_width:
+  other: "Article width"
+tags:
+  other: "Tags"
+categories:
+  other: "Categories"
+topics_count:
+  one: "{{ .Count }} post"
+  other: "{{ .Count }} posts"

@@ -14,48 +14,7 @@
         });"></script>
 {{- end }}
 
-<script>
-    (function () {
-        var html = document.documentElement;
-        var defaults = {
-            "code-theme": "ink",
-            "ui-font": "system",
-            "code-font": "system",
-            "content-width": "1040"
-        };
-
-        function storageGet(key) {
-            try {
-                var value = localStorage.getItem(key);
-                if (key === "pref-code-font" && value === "jetbrains" && !localStorage.getItem("pref-v2")) {
-                    return null;
-                }
-                return value;
-            } catch (error) {
-                return null;
-            }
-        }
-
-        Object.keys(defaults).forEach(function (key) {
-            var value = storageGet("pref-" + key) || defaults[key];
-            if (key === "content-width") {
-                html.style.setProperty("--reader-width", value + "px");
-                return;
-            }
-            var dataKey = key.replace(/-([a-z])/g, function (_, letter) {
-                return letter.toUpperCase();
-            });
-            html.dataset[dataKey] = value;
-        });
-    })();
-</script>
-
 <link rel="stylesheet" href="{{ "shared/appearance.css" | relURL }}">
 <script src="{{ "shared/appearance.js" | relURL }}"></script>
 {{- $appearance := resources.Get "js/blog-appearance.js" | minify | fingerprint }}
 <script src="{{ $appearance.RelPermalink }}" integrity="{{ $appearance.Data.Integrity }}"></script>
-{{- $titleEn := .Params.titleEn }}
-{{- if and (eq .Kind "taxonomy") (eq .Type "tags") }}{{- $titleEn = "Tags" }}{{- end }}
-{{- with $titleEn }}
-<meta name="blog-ui-title" content="{{ . }}">
-{{- end }}

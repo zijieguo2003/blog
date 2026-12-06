@@ -1,7 +1,6 @@
 ---
-title: "搜索"
-titleEn: "Search"
+title: "Search"
 layout: "search"
-summary: "search"
-placeholder: "搜索文章…"
+summary: "Search"
+placeholder: "Search articles…"
 ---

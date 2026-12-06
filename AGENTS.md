@@ -13,19 +13,21 @@
 
 - `static/shared/appearance.js` 是两站的配色、默认值、访问偏好与首屏渐变渲染主源，发布路径为 `/blog/shared/appearance.js`。默认冰川钴蓝，另有七款配色。两站在同一域名下沿用 `zijie-profile-*`，可在同一浏览器内保存并互相同步配色、界面语言、动效。同浏览器的独立标签页用 storage 事件更新。
 - `static/shared/appearance.css` 统一英文字体、中文字体、代码字体和颜色用途。Anthropic Serif Web Text 与 Anthropic Mono 只读取本机安装字体，中文优先微软雅黑，未安装时使用适合的系统回退。WebGL 不可用时由 CSS 渐变显示首页。
-- Hugo 和 Jekyll 各自维护适合内容的版面。博客顶栏和 About 通往个人主页，个人主页顶栏也有博客入口。主页资料在 Jekyll 维护。博客界面共享语言偏好，文章正文沿用原稿语言。
+- Hugo 和 Jekyll 各自维护适合内容的版面。博客顶栏和 About 通往个人主页，个人主页顶栏也有博客入口。主页资料在 Jekyll 维护。博客和主页共享语言偏好。
 - 共用资源由博客站提供。发布两站改动时先验证博客的资源 URL，再部署主页引用。主页集成位于 `_includes/head/custom.html`、`_includes/scripts.html`、`assets/js/profile-showcase.js` 和 `assets/js/profile-gate.js`。如果共用资源无法加载，个人主页使用内置配色和静态渐变。
 - 博客文章专属偏好（代码配色、阅读字体、代码字体、文章宽度）由 `assets/js/blog-appearance.js` 处理。旧存储键和可选方案继续可用。
 
 ## 文章
 
-- 内容在 `content/posts/`。含图文章建议建 `content/posts/<slug>/index.md`，图片与文章放在同一目录。
+- 内容在 `content/posts/`。英文为默认语言，使用 `*.md`，中文使用同名 `*.zh.md`。含图文章用 `content/posts/<slug>/index.md` 与 `index.zh.md`，配图放在同一目录。原 `/blog/posts/<slug>/` 是英文地址，`/blog/zh/posts/<slug>/` 是中文地址，顶栏通过 Hugo 的翻译关系跳转。两种语言有独立搜索索引。
 - 专题配置在 `hugo.toml` 的 `[[params.postTopics]]`。主题名和说明同时填写中英文。列表模板用文章的 `tags`、`categories` 或 `keywords` 匹配专题。当前专题为 Harness工程、后训练、生活随笔。
 - 数学文章设置 `math: true`。KaTeX 支持行内 `$...$` / `\(...\)` 和块级 `$$...$$` / `\[...\]`。保持 Goldmark passthrough 设置。
 - 《从第一性原理推导交叉熵》位于 `content/posts/cross-entropy/index.md`，归到后训练专题，结尾链接现有的 OPD 推导。Piccolo 案例引用 arXiv v1，文中构造例子标注为演示。
+
+- 自制说明图优先用英文，正文中的图注和替代文字与页面语言一致。原始论文图表和调试截图按实录引用。
 
 ## 头像
 
 头像沿用个人主页的 `/images/site-avatar.png`，由主页仓库发布。博客首页和所有页面的顶栏共同读取 `hugo.toml` 中的同一配置。预览两站时，把主页的公开头像资源放在同源的 `/images/` 下。
 
-- 交叉熵文章的企鹅插图使用该文章目录下的 `penguin-probability.webp`、`penguin-loss-accuracy.webp` 和 `penguin-kl-decomposition.webp`，通过 PaperMod 的 figure 短代码提供替代文字和图注。
+- 交叉熵文章的企鹅插图使用该文章目录下的 `penguin-probability.webp`、`penguin-loss-accuracy.webp` 和 `penguin-kl-decomposition-en.webp`，通过 PaperMod 的 figure 短代码提供替代文字和图注。

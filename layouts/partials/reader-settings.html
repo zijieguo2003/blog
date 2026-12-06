@@ -1,15 +1,15 @@
 <div class="pref-switcher" data-pref-switcher hidden>
-    <button class="pref-toggle" id="pref-toggle" type="button" aria-expanded="false" aria-controls="pref-panel" aria-label="外观与阅读设置" data-en-label="Appearance and reading settings">Aa</button>
+    <button class="pref-toggle" id="pref-toggle" type="button" aria-expanded="false" aria-controls="pref-panel" aria-label="{{ i18n "settings_title" }}">Aa</button>
     <div class="pref-panel" id="pref-panel" hidden>
         <label>
-            <span data-en="Palette">站点配色</span>
+            <span>{{ i18n "settings_palette" }}</span>
             <select data-palette-control></select>
         </label>
-        <button class="site-motion" type="button" data-motion-control>暂停流动</button>
+        <button class="site-motion" type="button" data-motion-control data-play="{{ i18n "settings_play" }}" data-pause="{{ i18n "settings_pause" }}">{{ i18n "settings_pause" }}</button>
         <label>
-            <span data-en="Code colors">代码配色</span>
+            <span>{{ i18n "settings_code_colors" }}</span>
             <select data-pref-select="code-theme">
-                <option value="site" data-en="Follow site">跟随站点</option>
+                <option value="site">{{ i18n "settings_site" }}</option>
                 <option value="ink">Warm Minimal</option>
                 <option value="github">GitHub</option>
                 <option value="anthropic">Anthropic</option>
@@ -17,20 +17,20 @@
             </select>
         </label>
         <label>
-            <span data-en="Reading font">阅读字体</span>
+            <span>{{ i18n "settings_reading_font" }}</span>
             <select data-pref-select="ui-font">
-                <option value="site" data-en="Follow site">跟随站点</option>
+                <option value="site">{{ i18n "settings_site" }}</option>
                 <option value="system">Poppins / Lora</option>
-                <option value="serif" data-en="Chinese serif">中文衬线</option>
-                <option value="kai" data-en="Kaiti">楷体</option>
-                <option value="mono" data-en="Monospace">等宽</option>
+                <option value="serif">{{ i18n "settings_chinese_serif" }}</option>
+                <option value="kai">{{ i18n "settings_kaiti" }}</option>
+                <option value="mono">{{ i18n "settings_monospace" }}</option>
             </select>
         </label>
         <label>
-            <span data-en="Code font">代码字体</span>
+            <span>{{ i18n "settings_code_font" }}</span>
             <select data-pref-select="code-font">
-                <option value="site" data-en="Follow site">跟随站点</option>
-                <option value="system" data-en="System monospace">系统等宽</option>
+                <option value="site">{{ i18n "settings_site" }}</option>
+                <option value="system">{{ i18n "settings_system_mono" }}</option>
                 <option value="jetbrains">JetBrains Mono</option>
                 <option value="cascadia">Cascadia Code</option>
                 <option value="ibm">IBM Plex Mono</option>
@@ -38,7 +38,7 @@
             </select>
         </label>
         <label>
-            <span data-en="Article width">文章宽度</span>
+            <span>{{ i18n "settings_width" }}</span>
             <div class="pref-range-row">
                 <input type="range" min="760" max="1280" step="40" data-pref-range="content-width">
                 <output data-pref-output="content-width"></output>

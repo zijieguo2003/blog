@@ -3,13 +3,13 @@
   {{- with site.Params.profileMode }}
   <div class="profile_inner">
     <img src="{{ .imageUrl }}" alt="" width="{{ .imageWidth }}" height="{{ .imageHeight }}" fetchpriority="high">
-    <h1 data-en="Zijie Guo’s blog">{{ .title }}</h1>
-    <p data-en="Technical notes and worked derivations.">{{ .subtitle }}</p>
+    <h1>{{ i18n "home_heading" }}</h1>
+    <p>{{ site.Params.description }}</p>
     <div class="buttons">
-      <a class="button button-primary" href="{{ "posts/" | relURL }}" data-en="Read the articles">阅读文章</a>
-      <a class="button" href="https://zijieguo2003.github.io/" data-en="Personal homepage">个人主页</a>
+      <a class="button button-primary" href="{{ "posts/" | relLangURL }}">{{ i18n "home_read" }}</a>
+      <a class="button" href="https://zijieguo2003.github.io/">{{ i18n "home_personal" }}</a>
       <a class="button" href="https://github.com/zijieguo2003">GitHub</a>
-      <a class="button" href="mailto:zijieguo2003@gmail.com" data-en="Email">邮件</a>
+      <a class="button" href="mailto:zijieguo2003@gmail.com">{{ i18n "home_email" }}</a>
       {{- with site.Home.OutputFormats.Get "rss" }}
       <a class="button" href="{{ .RelPermalink }}">RSS</a>
       {{- end }}
@@ -21,7 +21,7 @@
 {{- with $latest }}
 <section class="home-recent" aria-labelledby="recent-title">
   <div class="topic-section-head">
-    <h2 id="recent-title" data-en="Recent posts">最近更新</h2>
+    <h2 id="recent-title">{{ i18n "home_recent" }}</h2>
   </div>
   <div class="topic-post-list">
     {{- range . }}

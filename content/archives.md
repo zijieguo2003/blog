@@ -1,8 +1,6 @@
 ---
-title: "归档"
-titleEn: "Archive"
+title: "Archive"
 layout: "archives"
-url: "/archives/"
-summary: "archive"
+summary: "Archive"
 showToc: false
 ---
