@@ -66,7 +66,9 @@
 
       // A shared explicit article URL keeps its language. The entry page remembers the user's selection.
       if (language.hasAttribute("data-default-home") && appearance.language() === language.hreflang) {
-        window.location.replace(language.href);
+        const destination = new URL(language.href);
+        destination.hash = window.location.hash;
+        window.location.replace(destination);
         return;
       }
       language.addEventListener("click", () => {

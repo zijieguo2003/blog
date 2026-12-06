@@ -31,3 +31,7 @@
 头像沿用个人主页的 `/images/site-avatar.png`，由主页仓库发布。博客首页和所有页面的顶栏共同读取 `hugo.toml` 中的同一配置。预览两站时，把主页的公开头像资源放在同源的 `/images/` 下。
 
 - 交叉熵文章的企鹅插图使用该文章目录下的 `penguin-probability.webp`、`penguin-loss-accuracy.webp` 和 `penguin-kl-decomposition-en.webp`，通过 PaperMod 的 figure 短代码提供替代文字和图注。
+
+## 博客打卡
+
+两种语言的博客首页都在 `#blog-activity` 提供最近 365 天的热力图。发文自动按北京时间计算，每日打卡用 `zijie-blog-checkin:YYYY-MM-DD` 保存到访客当前浏览器。打卡可撤销，日期格支持键盘浏览。英文首页按已保存的中文偏好跳转时保留打卡锚点。

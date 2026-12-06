@@ -426,3 +426,126 @@ html[data-code-theme] .chroma .ln,
 html[data-code-theme] .chroma .lnt {
     color: var(--code-comment);
 }
+
+.home-activity {
+    --activity-cell: clamp(12px, 1.1vw, 16px);
+    --activity-gap: 4px;
+    --activity-color: var(--deep);
+    --activity-level-0: color-mix(in srgb, var(--ink) 9%, var(--paper));
+    --activity-level-1: color-mix(in srgb, var(--activity-color) 35%, var(--paper));
+    --activity-level-2: color-mix(in srgb, var(--activity-color) 66%, var(--paper));
+    --activity-level-3: var(--activity-color);
+    width: min(calc(100% - 2 * var(--page-gutter)), 1240px);
+    margin: clamp(28px, 5vw, 56px) auto 0;
+    padding-block: clamp(20px, 3vw, 32px) 4px;
+    border-top: 1px solid var(--border);
+}
+[data-site-palette="aurora"] .home-activity { --activity-color: var(--glow); }
+
+.activity-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    margin-bottom: 18px;
+}
+.activity-header h2 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; font-weight: 400; }
+.activity-header p { margin-top: 4px; color: var(--secondary); font-size: 15px; }
+.activity-checkin {
+    cursor: pointer;
+    min-height: 40px;
+    padding: 4px 15px;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 24px;
+    font-size: 15px;
+}
+.activity-checkin:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.activity-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 6px 4px 10px;
+    scrollbar-color: var(--border) transparent;
+    scrollbar-width: thin;
+}
+.activity-calendar {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 6px 9px;
+    width: max-content;
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1;
+}
+.activity-months,
+.activity-grid {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--activity-weeks), var(--activity-cell));
+    column-gap: var(--activity-gap);
+}
+.activity-months { grid-row: 1; }
+.activity-months span { white-space: nowrap; }
+.activity-weekdays {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: repeat(7, var(--activity-cell));
+    align-items: center;
+    row-gap: var(--activity-gap);
+    text-align: right;
+}
+.activity-grid {
+    grid-row: 2;
+    grid-template-rows: repeat(7, var(--activity-cell));
+    row-gap: var(--activity-gap);
+}
+.activity-day,
+.activity-sample {
+    width: var(--activity-cell);
+    height: var(--activity-cell);
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: 3px;
+    background: var(--activity-level-0);
+}
+.activity-day { cursor: pointer; }
+.home-activity [data-level="1"] { background: var(--activity-level-1); }
+.home-activity [data-level="2"] { background: var(--activity-level-2); }
+.home-activity [data-level="3"] { background: var(--activity-level-3); }
+.activity-day[aria-current="date"] { border-color: var(--link); }
+.activity-day:hover,
+.activity-day[aria-pressed="true"],
+.activity-day:focus-visible { outline: 1px solid var(--link); outline-offset: 2px; }
+
+.activity-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px 12px;
+    margin: 5px 0 13px;
+    color: var(--secondary);
+    font-size: 13px;
+}
+.activity-footer small { font-size: inherit; }
+.activity-legend { display: flex; align-items: center; gap: 4px; }
+.activity-legend .activity-sample { width: 11px; height: 11px; flex: none; }
+.activity-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    min-height: 1.7em;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 14px;
+}
+.activity-detail time { font-weight: 600; color: var(--ink); }
+.activity-detail ul { flex-basis: 100%; margin-left: 1.2em; color: var(--ink); }
+.activity-detail a { text-decoration: underline; text-underline-offset: 3px; }
+.activity-error { color: var(--ink); font-size: 14px; margin-top: 6px; }

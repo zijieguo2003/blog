@@ -18,3 +18,8 @@
 <script src="{{ "shared/appearance.js" | relURL }}"></script>
 {{- $appearance := resources.Get "js/blog-appearance.js" | minify | fingerprint }}
 <script src="{{ $appearance.RelPermalink }}" integrity="{{ $appearance.Data.Integrity }}"></script>
+
+{{- if .IsHome }}
+  {{- $activity := resources.Get "js/blog-activity.js" | minify | fingerprint }}
+  <script defer src="{{ $activity.RelPermalink }}" integrity="{{ $activity.Data.Integrity }}"></script>
+{{- end }}

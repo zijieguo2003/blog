@@ -17,6 +17,7 @@
   </div>
   {{- end }}
 </div>
+{{- partial "blog-activity.html" . }}
 {{- $latest := first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
 {{- with $latest }}
 <section class="home-recent" aria-labelledby="recent-title">

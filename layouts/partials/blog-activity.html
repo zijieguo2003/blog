@@ -1,0 +1,47 @@
+{{- $posts := slice }}
+{{- range where site.RegularPages "Section" "posts" }}
+  {{- if not .PublishDate.IsZero }}
+    {{- $posts = $posts | append (dict "published" (.PublishDate.Format "2006-01-02T15:04:05Z07:00") "title" .Title "href" .RelPermalink) }}
+  {{- end }}
+{{- end }}
+{{- $labels := dict
+  "record" (i18n "activity_record")
+  "undo" (i18n "activity_undo")
+  "checked" (i18n "activity_checked")
+  "empty" (i18n "activity_empty")
+  "postOne" (i18n "activity_post_one")
+  "postMany" (i18n "activity_post_many")
+  "checkinOne" (i18n "activity_checkin_one")
+  "checkinMany" (i18n "activity_checkin_many")
+  "storageError" (i18n "activity_storage_error")
+}}
+<section id="blog-activity" class="home-activity" aria-labelledby="activity-title" data-blog-activity hidden>
+  <script type="application/json" data-activity-data>{{ dict "posts" $posts "labels" $labels | jsonify | safeJS }}</script>
+  <div class="activity-header">
+    <div>
+      <h2 id="activity-title">{{ i18n "activity_title" }}</h2>
+      <p data-activity-summary></p>
+    </div>
+    <button class="activity-checkin" type="button" data-activity-checkin>{{ i18n "activity_record" }}</button>
+  </div>
+  <div class="activity-scroll" data-activity-scroll>
+    <div class="activity-calendar">
+      <div class="activity-months" aria-hidden="true" data-activity-months></div>
+      <div class="activity-weekdays" aria-hidden="true" data-activity-weekdays></div>
+      <div class="activity-grid" role="group" aria-label="{{ i18n "activity_calendar" }}" data-activity-grid></div>
+    </div>
+  </div>
+  <div class="activity-footer">
+    <small>{{ i18n "activity_local_note" }}</small>
+    <div class="activity-legend" aria-label="{{ i18n "activity_scale" }}">
+      <span>{{ i18n "activity_less" }}</span>
+      <span class="activity-sample" data-level="0"></span>
+      <span class="activity-sample" data-level="1"></span>
+      <span class="activity-sample" data-level="2"></span>
+      <span class="activity-sample" data-level="3"></span>
+      <span>{{ i18n "activity_more" }}</span>
+    </div>
+  </div>
+  <div class="activity-detail" data-activity-detail aria-live="polite"></div>
+  <p class="activity-error" data-activity-error role="status" hidden></p>
+</section>

@@ -63,3 +63,34 @@ categories:
 topics_count:
   one: "{{ .Count }} post"
   other: "{{ .Count }} posts"
+
+activity_title:
+  other: "Blog activity"
+activity_calendar:
+  other: "365-day blog activity calendar. Use the arrow keys to move between dates."
+activity_record:
+  other: "Check in today"
+activity_undo:
+  other: "Undo today’s check-in"
+activity_checked:
+  other: "Personal check-in"
+activity_empty:
+  other: "No posts or check-in"
+activity_post_one:
+  other: "{n} published post"
+activity_post_many:
+  other: "{n} published posts"
+activity_checkin_one:
+  other: "{n} personal check-in"
+activity_checkin_many:
+  other: "{n} personal check-ins"
+activity_local_note:
+  other: "Past 365 days · Beijing time · Check-ins are saved in this browser."
+activity_scale:
+  other: "Activity scale from less to more"
+activity_less:
+  other: "Less"
+activity_more:
+  other: "More"
+activity_storage_error:
+  other: "This browser could not save the check-in."

@@ -62,3 +62,34 @@ categories:
   other: "分类"
 topics_count:
   other: "{{ .Count }} 篇"
+
+activity_title:
+  other: "博客活动"
+activity_calendar:
+  other: "近 365 天博客活动。用方向键浏览日期。"
+activity_record:
+  other: "今日打卡"
+activity_undo:
+  other: "撤销今日打卡"
+activity_checked:
+  other: "个人打卡"
+activity_empty:
+  other: "当天没有发文或打卡"
+activity_post_one:
+  other: "{n} 篇已发布文章"
+activity_post_many:
+  other: "{n} 篇已发布文章"
+activity_checkin_one:
+  other: "{n} 次个人打卡"
+activity_checkin_many:
+  other: "{n} 次个人打卡"
+activity_local_note:
+  other: "近 365 天 · 北京时间 · 打卡记录保存在当前浏览器。"
+activity_scale:
+  other: "活动量从少到多"
+activity_less:
+  other: "少"
+activity_more:
+  other: "多"
+activity_storage_error:
+  other: "当前浏览器无法保存这次打卡。"
