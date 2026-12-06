@@ -19,7 +19,8 @@
       {{- range where .Translations "Lang" $other }}{{ $alternate = . }}{{ end }}
       {{- if and (eq $alternate $alternateHome) (eq .Kind "term") }}
         {{- $alternate = $alternateHome.Site.GetPage (printf "/%s" .Type) }}
-        {{- range index site.Data.blogTerms .Type }}
+        {{- $termTranslations := (resources.Get "blog-terms.yaml").Content | transform.Unmarshal }}
+        {{- range index $termTranslations .Type }}
           {{- if eq (lower (index . $.Lang)) (lower $.Data.Term) }}
             {{- $slug := replace (lower (index . $other)) " " "-" }}
             {{- with $alternateHome.Site.GetPage (printf "/%s/%s" $.Type $slug) }}
