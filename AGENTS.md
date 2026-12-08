@@ -20,7 +20,7 @@
 ## 文章
 
 - 内容在 `content/posts/`。英文为默认语言，使用 `*.md`，中文使用同名 `*.zh.md`。含图文章用 `content/posts/<slug>/index.md` 与 `index.zh.md`，配图放在同一目录。原 `/blog/posts/<slug>/` 是英文地址，`/blog/zh/posts/<slug>/` 是中文地址，顶栏通过 Hugo 的翻译关系跳转。两种语言有独立搜索索引。
-- 专题配置在 `hugo.toml` 的 `[[params.postTopics]]`。主题名和说明同时填写中英文。列表模板用文章的 `tags`、`categories` 或 `keywords` 匹配专题。当前专题为 Harness工程、后训练、生活随笔。
+- 专题配置在 `hugo.toml` 的 `[[params.postTopics]]`。主题名和说明同时填写中英文。列表模板用文章的 `tags`、`categories` 或 `keywords` 匹配专题。当前专题为 Harness工程、后训练、RSI、生活随笔。RSI（递归自我改进）栏目的中英文文章统一使用 `RSI` 标签，两种语言的专题锚点都是 `#topic-rsi`。
 - 数学文章设置 `math: true`。KaTeX 支持行内 `$...$` / `\(...\)` 和块级 `$$...$$` / `\[...\]`。保持 Goldmark passthrough 设置。
 - 《从第一性原理推导交叉熵》位于 `content/posts/cross-entropy/index.md`，归到后训练专题，结尾链接现有的 OPD 推导。Piccolo 案例引用 arXiv v1，文中构造例子标注为演示。
 

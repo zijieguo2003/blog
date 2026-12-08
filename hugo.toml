@@ -84,6 +84,14 @@ enableGitInfo = true
   match = ["后训练", "强化学习", "蒸馏", "OPD", "RLHF", "对齐", "数学推导", "信息论", "Post-training", "Reinforcement Learning", "Distillation", "Information Theory", "Mathematical Derivation"]
 
 [[params.postTopics]]
+  id = "rsi"
+  name = "RSI"
+  nameEn = "RSI"
+  descriptionEn = "Recursive self-improvement: how an AI system changes its own training or research process, and how to test whether the next round improves."
+  description = "递归自我改进：AI 系统怎样改进自身的训练或研究流程？怎样验证下一轮确实有进步？"
+  match = ["RSI", "rsi", "递归自我改进", "Recursive Self-Improvement", "Recursive self-improvement"]
+
+[[params.postTopics]]
   id = "personal"
   name = "生活随笔"
   nameEn = "Personal notes"
