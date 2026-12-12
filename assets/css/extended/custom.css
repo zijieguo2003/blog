@@ -185,7 +185,8 @@ main:has(.profile) { width: 100%; padding-block-start: 0; max-width: none; }
 .post-content :is(pre, .highlight) { background-color: var(--code-block-bg); color: var(--code-fg); border-radius: var(--radius); }
 .post-content pre code { color: var(--code-fg) !important; white-space: pre; }
 .post-content :is(pre, table, .katex-display) { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-.post-content table { display: block; }
+/* Keep positioned KaTeX children inside the table's own scroll area. */
+.post-content table { display: block; position: relative; }
 .post-content table th { color: var(--ink); background: var(--entry); }
 .post-content .katex-display { overflow-y: hidden; padding-block: .12em; }
 .post-content .katex { font-size: 1.035em; }

@@ -128,27 +128,27 @@ enableGitInfo = true
 [menu]
   [[menu.main]]
     identifier = "posts"
-    url = "/posts/"
+    pageRef = "/posts"
     weight = 10
 
   [[menu.main]]
     identifier = "archives"
-    url = "/archives/"
+    pageRef = "/archives"
     weight = 15
 
   [[menu.main]]
     identifier = "tags"
-    url = "/tags/"
+    pageRef = "/tags"
     weight = 20
 
   [[menu.main]]
     identifier = "search"
-    url = "/search/"
+    pageRef = "/search"
     weight = 25
 
   [[menu.main]]
     identifier = "about"
-    url = "/about/"
+    pageRef = "/about"
     weight = 30
 
   [[menu.main]]

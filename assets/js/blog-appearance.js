@@ -33,14 +33,44 @@
   Object.keys(defaults).forEach(key => applyPreference(key, readPreference(key)));
   if (appearance) appearance.applyPalette();
   document.addEventListener("DOMContentLoaded", () => {
+    // Language links still work when the shared renderer is unavailable.
+    const language = document.querySelector("[data-site-language]");
+    const languageKey = "zijie-profile-language";
+    let preferred = appearance?.language();
+    if (!appearance) {
+      try { preferred = localStorage.getItem(languageKey); } catch (_) { /* Optional. */ }
+    }
+    if (language?.hasAttribute("data-default-home") && preferred === language.hreflang) {
+      const destination = new URL(language.href);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination);
+      return;
+    }
+    let switchingByLink = false;
+    function syncTopic() {
+      if (!language || !document.querySelector(".topic-grid")) return;
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ""; }
+      language.hash = document.getElementById(id)?.closest(".topic-card")?.id || "";
+    }
+    syncTopic();
+    window.addEventListener("hashchange", syncTopic);
+    language?.addEventListener("click", () => {
+      syncTopic();
+      switchingByLink = true;
+      if (appearance) appearance.set("language", language.hreflang);
+      else {
+        try { localStorage.setItem(languageKey, language.hreflang); } catch (_) { /* Follow the link. */ }
+      }
+    });
     const root = document.querySelector("[data-pref-switcher]");
+    if (!root) return;
     const toggle = root.querySelector("#pref-toggle");
     const panel = root.querySelector("#pref-panel");
     const palette = root.querySelector("[data-palette-control]");
     const motion = root.querySelector("[data-motion-control]");
-    const language = document.querySelector("[data-site-language]");
     const zh = html.lang.startsWith("zh");
-    let switchingByLink = false;
 
     const canvas = document.querySelector(".blog-color-field");
     const colorField = canvas && appearance?.createColorField(canvas);
@@ -64,32 +94,10 @@
       palette.value = appearance.currentPalette()[0];
       setMotion();
 
-      // A shared explicit article URL keeps its language. The entry page remembers the user's selection.
-      if (language.hasAttribute("data-default-home") && appearance.language() === language.hreflang) {
-        const destination = new URL(language.href);
-        destination.hash = window.location.hash;
-        window.location.replace(destination);
-        return;
-      }
-      function syncTopic() {
-        const card = document.getElementById(decodeTopic())?.closest(".topic-card");
-        if (document.querySelector(".topic-grid")) language.hash = card?.id || "";
-      }
-      function decodeTopic() {
-        try { return decodeURIComponent(location.hash.slice(1)); }
-        catch { return ""; }
-      }
-      syncTopic();
-      window.addEventListener("hashchange", syncTopic);
-      language.addEventListener("click", () => {
-        syncTopic();
-        switchingByLink = true;
-        appearance.set("language", language.hreflang);
-      });
       palette.addEventListener("change", () => appearance.set("palette", palette.value));
       motion.addEventListener("click", () => appearance.set("motion", appearance.playing() ? "pause" : "play"));
       window.addEventListener("zijie:appearance", event => {
-        if (event.detail === "language" && !switchingByLink && appearance.language() === language.hreflang) {
+        if (event.detail === "language" && language && !switchingByLink && appearance.language() === language.hreflang) {
           window.location.replace(language.href);
         }
         if (event.detail === "motion") setMotion();

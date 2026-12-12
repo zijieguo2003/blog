@@ -7,8 +7,9 @@
     </a>
     <ul id="menu" class="menu">
       {{- range site.Menus.main }}
-      {{- $url := .URL | absLangURL }}
-      {{- $current := eq (strings.TrimSuffix "/" $url) (strings.TrimSuffix "/" $.Permalink) }}
+      {{- $url := .URL }}
+      {{- with .PageRef }}{{ $url = (site.GetPage .).RelPermalink }}{{ end }}
+      {{- $current := eq (strings.TrimSuffix "/" $url) (strings.TrimSuffix "/" $.RelPermalink) }}
       <li><a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}{{ if eq .Identifier "search" }} accesskey="/"{{ end }}>{{ i18n (printf "nav_%s" .Identifier) }}</a></li>
       {{- end }}
     </ul>

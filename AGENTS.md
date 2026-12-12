@@ -42,3 +42,10 @@
 - 论文解读标题统一以「论文解读-」和「Paper Review-」开头。参照 `content/posts/piccolo/` 的 paper 元数据和 paper 短代码，依次给出概要、动机、方法、实验、个人理解和开放问题。原图标明出处，辅助插图采用英文眼镜企鹅风格。实质修订时维护 lastmod。
 - `assets/js/reader.js` 处理侧栏目录、进度、继续阅读、专注模式、图片画廊和 KaTeX 块公式。双语文章的最高层章节按顺序对应，跨语言切换用 #chapter-N，公式链接为 #eq-N。新增文章时核对两个版本的章节顺序。
 - 热力图可导出 JSON，在另一台设备手动合并日期。合并只新增有效日期，重复导入去重。个人打卡与阅读位置保存在浏览器本地。
+
+## 2026-12-13 两站联调
+
+- 顶栏站内菜单在 `hugo.toml` 用 `pageRef` 指向内容页，`layouts/partials/header.html` 通过当前语言的 `site.GetPage` 读取 `.RelPermalink`。避免给已经带子路径的菜单 URL 再加语言前缀。中文文章入口必须为 `/blog/zh/posts/`，归档、标签、搜索、关于同理。
+- 博客页面在加载共享脚本前只移除旧的主页解锁会话键 v1 至 v9，保留文章进度、打卡和外观设置。共享脚本不可用时，语言链接仍独立读写 `zijie-profile-language`。只有默认首页会根据旧偏好跳转，保留查询串和锚点，显式文章地址优先。
+- 数学文章从 `static/vendor/katex-0.16.11/` 加载 KaTeX。来自 npm 的 `katex@0.16.11`，保留原包 LICENSE.txt、dist 下的 katex.min.css、katex.min.js、contrib/auto-render.min.js 和 fonts 目录。升级时一起更换目录、许可和 `extend_head.html` 版本。先渲染公式再初始化 reader.js，测试两种语言的公式编号、放大、复制和窄屏滚动。
+- RSI 已有中英文 Piccolo 论文解读，主页的加密研究简介按语言直达正文。改动文章路径前先检查两站引用。部署后在主页仓库用 `node scripts/check-site.mjs` 做公开验收，默认无需任何凭据。
