@@ -2,4 +2,4 @@
 {{- with .Page.Resources.Get $url }}
   {{- $url = .RelPermalink }}
 {{- end }}
-<img src="{{ $url }}" alt="{{ .PlainText }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+<img{{ with .Page.Resources.Get .Destination }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} src="{{ $url }}" alt="{{ .PlainText }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>

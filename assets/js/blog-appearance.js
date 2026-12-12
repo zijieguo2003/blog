@@ -71,7 +71,18 @@
         window.location.replace(destination);
         return;
       }
+      function syncTopic() {
+        const card = document.getElementById(decodeTopic())?.closest(".topic-card");
+        if (document.querySelector(".topic-grid")) language.hash = card?.id || "";
+      }
+      function decodeTopic() {
+        try { return decodeURIComponent(location.hash.slice(1)); }
+        catch { return ""; }
+      }
+      syncTopic();
+      window.addEventListener("hashchange", syncTopic);
       language.addEventListener("click", () => {
+        syncTopic();
         switchingByLink = true;
         appearance.set("language", language.hreflang);
       });

@@ -32,7 +32,11 @@
     </div>
   </div>
   <div class="activity-footer">
-    <small>{{ i18n "activity_local_note" }}</small>
+    <small>{{ i18n "activity_local_note" }}
+      <button type="button" data-export>{{ if eq site.Language.Lang "zh" }}导出打卡{{ else }}Export check-ins{{ end }}</button>
+      <button type="button" data-import>{{ if eq site.Language.Lang "zh" }}合并打卡文件{{ else }}Merge check-ins{{ end }}</button>
+      <input type="file" accept=".json" hidden>
+    </small>
     <div class="activity-legend" aria-label="{{ i18n "activity_scale" }}">
       <span>{{ i18n "activity_less" }}</span>
       <span class="activity-sample" data-level="0"></span>

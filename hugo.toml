@@ -7,6 +7,9 @@ enableRobotsTXT = true
 enableEmoji = true
 enableGitInfo = true
 
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date"]
+
 [languages.en]
   languageCode = "en"
   languageName = "English"
@@ -77,6 +80,7 @@ enableGitInfo = true
 
 [[params.postTopics]]
   id = "post-training"
+  readingOrder = ["cross-entropy", "on-policy-distillation", "opd-derivation"]
   name = "后训练"
   nameEn = "Post-training"
   descriptionEn = "Notes on SFT, RL, distillation, and their mathematical and engineering foundations."
@@ -85,6 +89,7 @@ enableGitInfo = true
 
 [[params.postTopics]]
   id = "rsi"
+  readingOrder = ["piccolo"]
   name = "RSI"
   nameEn = "RSI"
   descriptionEn = "Recursive self-improvement: how an AI system changes its own training or research process, and how to test whether the next round improves."

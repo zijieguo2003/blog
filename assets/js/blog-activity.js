@@ -204,6 +204,48 @@
     }
   });
 
+  const fileInput = root.querySelector('input[type="file"]');
+  const zh = locale === "zh-CN";
+  root.querySelector("[data-export]").onclick = () => {
+    try {
+      const dates = Object.keys(localStorage)
+        .filter(key => key.startsWith(storagePrefix))
+        .map(key => key.slice(storagePrefix.length))
+        .filter(hasCheckin).sort();
+      const blob = new Blob([JSON.stringify({ checkins: dates })], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "blog-checkins-" + today + ".json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    } catch {
+      error.textContent = zh ? "无法读取打卡记录。" : "Could not read check-ins.";
+      error.hidden = false;
+    }
+  };
+  root.querySelector("[data-import]").onclick = () => fileInput.click();
+  fileInput.onchange = async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    fileInput.value = "";
+    buildCalendar();
+    try {
+      if (file.size > 200000) throw Error();
+      const dates = JSON.parse(await file.text()).checkins;
+      if (!Array.isArray(dates) || !dates.every(key =>
+        typeof key === "string" && /^\d{4}-\d{2}-\d{2}$/.test(key) &&
+        key <= today && new Date(startOf(key)).toISOString().slice(0, 10) === key
+      )) throw Error();
+      const missing = [...new Set(dates)].filter(key => !hasCheckin(key));
+      for (const key of missing) localStorage.setItem(storagePrefix + key, "1");
+      error.textContent = zh ? "新增 " + missing.length + " 天打卡。" : "Days added: " + missing.length;
+    } catch {
+      error.textContent = zh ? "请检查文件格式和浏览器存储权限。" : "Check the file format and browser storage permissions.";
+    }
+    error.hidden = false;
+    refreshActivity();
+  };
+
   window.addEventListener("storage", event => {
     if (event.key === null || event.key.startsWith(storagePrefix)) refreshActivity();
   });

@@ -1,0 +1,11 @@
+{{ with .Page.Params.paper }}
+<aside class="paper-info">
+  <strong>{{ .title }}</strong>
+  <span>{{ .authors }} · {{ .institution }} · {{ .date }}</span>
+  <nav>
+    <a href="{{ .url }}">arXiv</a>
+    <a href="{{ .code }}">GitHub</a>
+    <a href="{{ .project }}">{{ if eq site.Language.Lang "zh" }}项目主页{{ else }}Project page{{ end }}</a>
+  </nav>
+</aside>
+{{ end }}

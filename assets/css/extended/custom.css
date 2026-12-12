@@ -147,7 +147,7 @@ main:has(.profile) { width: 100%; padding-block-start: 0; max-width: none; }
 .post-meta { color: var(--secondary); }
 .breadcrumbs { margin-bottom: 10px; color: var(--secondary); font-size: 14px; }
 
-.topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 26px); margin-block: 27px 42px; }
+.topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 26px); margin-block: 27px 42px; }
 .topic-card {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px;
     border-top: 2px solid var(--border); padding: 15px 0 8px; color: var(--ink);

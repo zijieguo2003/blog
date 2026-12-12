@@ -23,3 +23,8 @@
   {{- $activity := resources.Get "js/blog-activity.js" | minify | fingerprint }}
   <script defer src="{{ $activity.RelPermalink }}" integrity="{{ $activity.Data.Integrity }}"></script>
 {{- end }}
+
+{{- if and .IsPage (eq .Section "posts") }}
+  {{- $reader := resources.Get "js/reader.js" | minify | fingerprint }}
+  <script defer src="{{ $reader.RelPermalink }}" integrity="{{ $reader.Data.Integrity }}"></script>
+{{- end }}

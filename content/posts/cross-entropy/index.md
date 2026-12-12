@@ -5,6 +5,8 @@ description: "Derive cross-entropy, maximum likelihood, and the softmax gradient
 categories: ["Technology"]
 tags: ["Post-training", "Information Theory", "Cross-Entropy", "Mathematical Derivation", "Piccolo"]
 math: true
+companion: piccolo
+lastmod: 2026-12-13T00:00:00+08:00
 ---
 
 One classifier assigns the correct answer 90% probability. Another assigns it 10%. Two models can have the same overall accuracy while assigning very different probabilities to the right answers. How should a training objective score such predictions? Starting with the intuition that a rare event is more surprising, we can derive cross-entropy, maximum likelihood, and the softmax gradient. Then we'll look at a case from Piccolo where average loss went down while the model answered fewer questions correctly.

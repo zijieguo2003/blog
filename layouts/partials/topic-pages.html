@@ -1,0 +1,15 @@
+{{- $topic := . }}
+{{- $ordered := slice }}
+{{- range $topic.readingOrder }}
+  {{- with site.GetPage (printf "/posts/%s" .) }}
+    {{- $ordered = $ordered | append . }}
+  {{- end }}
+{{- end }}
+{{- range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{- $terms := union (.Params.tags | default slice) (.Params.categories | default slice) }}
+  {{- $terms = union $terms (.Params.keywords | default slice) }}
+  {{- if and (intersect $terms $topic.match) (not (in $ordered .)) }}
+    {{- $ordered = $ordered | append . }}
+  {{- end }}
+{{- end }}
+{{- return $ordered }}

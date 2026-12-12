@@ -1,0 +1,18 @@
+{{- $zh := eq site.Language.Lang "zh" }}
+<section class="topic-grid" aria-label="{{ .Title }}">
+  {{- range $topic := site.Params.postTopics }}
+  {{- $matches := partial "topic-pages.html" $topic }}
+  {{- $page := site.GetPage (printf "/topics/%s" $topic.id) }}
+  <a class="topic-card" id="topic-{{ $topic.id }}" href="{{ $page.RelPermalink }}">
+    {{- if $zh }}
+      {{- $legacy := printf "topic-%s" ($topic.name | urlize) }}
+      {{- if ne $legacy (printf "topic-%s" $topic.id) }}<span class="legacy-topic" id="{{ $legacy }}"></span>{{ end }}
+    {{- end }}
+    <span class="topic-body">
+      <strong>{{ $page.Title }}</strong>
+      <span>{{ $page.Description }}</span>
+    </span>
+    <span class="topic-count">{{ i18n "topics_count" (dict "Count" (len $matches)) }} →</span>
+  </a>
+  {{- end }}
+</section>

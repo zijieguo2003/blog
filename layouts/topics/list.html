@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="page-header">
+  {{ partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  <p class="post-description">{{ .Description }}</p>
+</header>
+{{ if .Params.topic }}
+  {{ $zh := eq .Lang "zh" }}
+  {{ range where site.Params.postTopics "id" .Params.topic }}
+    {{ $pages := partial "topic-pages.html" . }}
+    <section class="topic-section">
+      <div class="topic-section-head">
+        <h2>{{ if $zh }}阅读路线{{ else }}Reading path{{ end }}</h2>
+        <a href="{{ "posts/" | relLangURL }}">{{ if $zh }}全部专题{{ else }}All topics{{ end }} →</a>
+      </div>
+      <ol class="topic-post-list reading-path">
+      {{ range $pages }}
+        <li class="topic-post"><a href="{{ .RelPermalink }}">
+          <span class="topic-post-title">{{ .Title }}</span>
+          <span class="topic-post-desc">{{ .Description }}</span>
+          <span class="topic-post-meta">{{ .Date.Format "2006-01-02" }}</span>
+        </a></li>
+      {{ else }}<li>{{ i18n "topics_empty" }}</li>{{ end }}
+      </ol>
+    </section>
+  {{ end }}
+{{ else }}
+  {{ partial "topic-grid.html" . }}
+{{ end }}
+{{ end }}

@@ -17,8 +17,19 @@
   </div>
   {{- end }}
 </div>
-{{- partial "blog-activity.html" . }}
-{{- $latest := first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{- $recent := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{- with site.GetPage "/posts/piccolo" }}
+{{- $recent = complement (slice .) $recent }}
+<section class="home-recent featured">
+  <div class="topic-section-head"><h2>{{ if eq site.Language.Lang "zh" }}精选文章{{ else }}Featured{{ end }}</h2>
+  <a href="{{ "topics/rsi/" | relLangURL }}">RSI →</a></div>
+  <a class="featured-story" href="{{ .RelPermalink }}">
+    <div><h3>{{ .Title }}</h3><p>{{ .Description }}</p></div>
+    <img src="{{ (.Resources.Get "penguin.webp").RelPermalink }}" width="1774" height="887" alt="">
+  </a>
+</section>
+{{- end }}
+{{- $latest := first 3 $recent }}
 {{- with $latest }}
 <section class="home-recent" aria-labelledby="recent-title">
   <div class="topic-section-head">
@@ -37,3 +48,5 @@
   </div>
 </section>
 {{- end }}
+
+{{- partial "blog-activity.html" . }}

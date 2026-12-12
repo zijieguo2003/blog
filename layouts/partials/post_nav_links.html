@@ -1,0 +1,24 @@
+{{- $page := . }}
+{{- $zh := eq .Lang "zh" }}
+{{- range site.Params.postTopics }}
+  {{- $pages := partial "topic-pages.html" . }}
+  {{- $topic := site.GetPage (printf "/topics/%s" .id) }}
+  {{- range $i, $item := $pages }}
+    {{- if eq $item $page }}
+      <nav class="path-nav" aria-label="{{ $topic.Title }}">
+        <a href="{{ $topic.RelPermalink }}">{{ $topic.Title }} · {{ add $i 1 }} / {{ len $pages }}</a>
+        {{ if gt $i 0 }}
+          {{ with index $pages (sub $i 1) }}<a href="{{ .RelPermalink }}"><small>{{ if $zh }}前置阅读{{ else }}Read first{{ end }}</small>{{ .Title }}</a>{{ end }}
+        {{ end }}
+        {{ if lt (add $i 1) (len $pages) }}
+          {{ with index $pages (add $i 1) }}<a href="{{ .RelPermalink }}"><small>{{ if $zh }}接着读{{ else }}Read next{{ end }}</small>{{ .Title }}</a>{{ end }}
+        {{ end }}
+      </nav>
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with .Params.companion }}
+  {{ with site.GetPage (printf "/posts/%s" .) }}
+    <a class="companion" href="{{ .RelPermalink }}">{{ if $zh }}关联阅读{{ else }}Related reading{{ end }} · {{ .Title }} →</a>
+  {{ end }}
+{{ end }}
