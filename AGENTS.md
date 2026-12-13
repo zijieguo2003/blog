@@ -49,3 +49,7 @@
 - 博客页面在加载共享脚本前只移除旧的主页解锁会话键 v1 至 v9，保留文章进度、打卡和外观设置。共享脚本不可用时，语言链接仍独立读写 `zijie-profile-language`。只有默认首页会根据旧偏好跳转，保留查询串和锚点，显式文章地址优先。
 - 数学文章从 `static/vendor/katex-0.16.11/` 加载 KaTeX。来自 npm 的 `katex@0.16.11`，保留原包 LICENSE.txt、dist 下的 katex.min.css、katex.min.js、contrib/auto-render.min.js 和 fonts 目录。升级时一起更换目录、许可和 `extend_head.html` 版本。先渲染公式再初始化 reader.js，测试两种语言的公式编号、放大、复制和窄屏滚动。
 - RSI 已有中英文 Piccolo 论文解读，主页的加密研究简介按语言直达正文。改动文章路径前先检查两站引用。部署后在主页仓库用 `node scripts/check-site.mjs` 做公开验收，默认无需任何凭据。
+
+## 提示词合集
+
+- Harness 工程专题的中英文提示词合集在 `content/posts/prompts/`。两版按相同顺序追加章节。每组的适用场景写在 `prompt` 短代码外，短代码内只放要复制的纯文本。复用 PaperMod 的复制功能，检查手机端换行与复制结果。
