@@ -1,5 +1,7 @@
 # Zijie Guo 技术博客
 
+GitHub 默认展示英文 README.md。文章和站点双语规则见下文。
+
 这个仓库是 [技术博客](https://zijieguo2003.github.io/blog/) 的 Hugo 源码。Sites 工作区使用 `D:/Dev/Projects/Sites/zijieguo2003.github.io` 这份检出维护博客。学术主页的 Jekyll 源码位于同级的 `zijieguo2003-homepage`。实质修改后同步更新本文件。
 
 ## 构建和发布
